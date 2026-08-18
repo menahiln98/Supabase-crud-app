@@ -141,6 +141,20 @@ st.markdown(
         text-align: center; color: var(--ink-muted); font-size: 0.9rem;
     }
 
+    .feature-card {
+        background-color: var(--paper-2); border: 1px solid var(--hairline); border-top: 3px solid var(--hairline);
+        border-radius: 10px; padding: 20px 20px 22px; margin-top: 8px; height: 100%;
+    }
+    .feature-card.feature-a { border-top-color: var(--accent); }
+    .feature-card.feature-b { border-top-color: var(--accent-2); }
+    .feature-card.feature-c { border-top-color: var(--accent-3); }
+    .feature-label {
+        font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.04em;
+        text-transform: uppercase; color: var(--ink-muted); margin-bottom: 10px;
+    }
+    .feature-title { font-size: 1.15rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .feature-body { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; }
+
     hr { border-color: var(--hairline); }
     </style>
     """,
@@ -224,13 +238,42 @@ def render_auth_sidebar():
 render_auth_sidebar()
 
 if not st.session_state.user:
-    st.markdown('<div class="registry-title">File Registry</div>', unsafe_allow_html=True)
-    st.markdown('<div class="registry-sub">Sign in from the sidebar to view your files and notes.</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="empty-state">Nothing to show until you\'re authenticated \u2014 '
-        "every row here is scoped by Row Level Security to the signed-in user.</div>",
+        '<div class="ribbon"><span class="r1"></span><span class="r2"></span><span class="r3"></span></div>'
+        '<div class="registry-title">File Registry</div>'
+        '<div class="registry-sub">Sign in from the sidebar to view your files and notes.</div>',
         unsafe_allow_html=True,
     )
+
+    f1, f2, f3 = st.columns(3)
+    with f1:
+        st.markdown(
+            '<div class="feature-card feature-a">'
+            '<div class="feature-label">Storage</div>'
+            '<div class="feature-title">Files</div>'
+            '<div class="feature-body">Upload, download, rename, and replace \u2014 objects live in a private, per-user bucket.</div>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
+    with f2:
+        st.markdown(
+            '<div class="feature-card feature-b">'
+            '<div class="feature-label">Edge Function</div>'
+            '<div class="feature-title">Validation</div>'
+            '<div class="feature-body">Every upload is checked server-side for type, size, and integrity before it\u2019s marked validated.</div>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
+    with f3:
+        st.markdown(
+            '<div class="feature-card feature-c">'
+            '<div class="feature-label">Row Level Security</div>'
+            '<div class="feature-title">Isolation</div>'
+            '<div class="feature-body">Postgres itself enforces that only you can ever see your own rows \u2014 no app-level filtering required.</div>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
+
     st.stop()
 
 user_id = st.session_state.user.id
