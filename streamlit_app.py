@@ -34,23 +34,31 @@ st.markdown(
         --ink: #1B1B18;
         --ink-muted: #6B6A63;
         --hairline: #DEDCD3;
-        --accent: #2F5D62;
+        --accent: #2F5D62;      /* deep teal — primary actions, files */
+        --accent-2: #B8622C;    /* rust — secondary accent, notes, ribbon */
+        --accent-3: #6B4E9C;    /* plum — tertiary, used sparingly for images */
         --accent-ink: #FFFFFF;
-        --success: #3C7A44;
-        --success-bg: #E9F2E9;
+        --success: #2F7A4C;
+        --success-bg: #E4F1E7;
         --danger: #9B3B34;
         --danger-bg: #F6E9E8;
-        --warn-bg: #F4EEDF;
-        --warn-ink: #8A6A1F;
+        --warn-bg: #FBEEDD;
+        --warn-ink: #A05A1E;
     }
 
     html, body, [class*="css"] { font-family: 'IBM Plex Sans', sans-serif; }
     .stApp { background-color: var(--paper); }
 
     #MainMenu, footer, header { visibility: hidden; }
-    .block-container { padding-top: 2.2rem; max-width: 1080px; }
+    .block-container { padding-top: 1.6rem; max-width: 1080px; }
 
     h1, h2, h3 { font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+
+    .ribbon { display: flex; gap: 4px; margin-bottom: 18px; }
+    .ribbon span { display: block; height: 4px; border-radius: 2px; }
+    .ribbon .r1 { width: 40px; background-color: var(--accent); }
+    .ribbon .r2 { width: 22px; background-color: var(--accent-2); }
+    .ribbon .r3 { width: 12px; background-color: var(--accent-3); }
 
     .registry-title { font-size: 1.6rem; font-weight: 600; color: var(--ink); margin-bottom: 0; }
     .registry-sub { font-size: 0.9rem; color: var(--ink-muted); margin-top: 2px; margin-bottom: 1.6rem; }
@@ -64,13 +72,17 @@ st.markdown(
     }
     section[data-testid="stSidebar"] .block-container { padding-top: 1.6rem; }
 
-    .stTabs [data-baseweb="tab-list"] { gap: 4px; border-bottom: 1px solid var(--hairline); }
+    .stTabs [data-baseweb="tab-list"] { gap: 6px; border-bottom: 1px solid var(--hairline); }
     .stTabs [data-baseweb="tab"] {
         height: 38px; background-color: transparent; border-radius: 6px 6px 0 0;
         font-family: 'IBM Plex Sans', sans-serif; font-size: 0.88rem; color: var(--ink-muted);
         padding: 0 16px;
     }
-    .stTabs [aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent); }
+    .stTabs [aria-selected="true"] {
+        color: var(--ink); font-weight: 600; background-color: var(--paper-2);
+        border: 1px solid var(--hairline); border-bottom: 1px solid var(--paper-2);
+        box-shadow: inset 0 2px 0 var(--accent);
+    }
 
     div.stButton > button, div.stDownloadButton > button {
         background-color: var(--accent); color: var(--accent-ink); border: none;
@@ -79,24 +91,50 @@ st.markdown(
     }
     div.stButton > button:hover, div.stDownloadButton > button:hover { background-color: #24484C; color: var(--accent-ink); }
     div.stButton > button[kind="secondary"] {
-        background-color: transparent; color: var(--ink); border: 1px solid var(--hairline);
+        background-color: transparent; color: var(--accent-2); border: 1px solid var(--accent-2);
     }
+    div.stButton > button[kind="secondary"]:hover { background-color: var(--warn-bg); color: var(--accent-2); }
 
     .stTextInput input, .stTextArea textarea {
         background-color: var(--paper-2); border: 1px solid var(--hairline);
         border-radius: 6px; font-family: 'IBM Plex Sans', sans-serif;
     }
+    .stTextInput input:focus, .stTextArea textarea:focus {
+        border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent);
+    }
 
     .ledger-row {
-        background-color: var(--paper-2); border: 1px solid var(--hairline); border-radius: 8px;
-        padding: 14px 18px; margin-bottom: 10px;
+        background-color: var(--paper-2); border: 1px solid var(--hairline); border-left: 4px solid var(--hairline);
+        border-radius: 8px; padding: 14px 18px 14px 16px; margin-bottom: 10px;
     }
+    .ledger-row.ok { border-left-color: var(--success); }
+    .ledger-row.pending { border-left-color: var(--warn-ink); }
+    .ledger-row.note-a { border-left-color: var(--accent-2); }
+    .ledger-row.note-b { border-left-color: var(--accent); }
+
     .badge {
         display: inline-block; font-size: 0.72rem; font-weight: 500; padding: 2px 9px;
         border-radius: 4px; font-family: 'IBM Plex Sans', sans-serif;
     }
     .badge-ok { background-color: var(--success-bg); color: var(--success); }
     .badge-pending { background-color: var(--warn-bg); color: var(--warn-ink); }
+
+    .type-chip {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--ink-muted);
+    }
+    .type-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-text { background-color: var(--accent); }
+    .dot-image { background-color: var(--accent-3); }
+    .dot-pdf { background-color: var(--accent-2); }
+    .dot-other { background-color: #9A988E; }
+
+    .avatar {
+        width: 34px; height: 34px; border-radius: 50%; background-color: var(--accent);
+        color: #fff; display: flex; align-items: center; justify-content: center;
+        font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 0.85rem;
+        margin-bottom: 8px;
+    }
 
     .empty-state {
         border: 1px dashed var(--hairline); border-radius: 8px; padding: 2.2rem;
@@ -108,6 +146,25 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+
+def content_type_dot(content_type: str) -> str:
+    ct = (content_type or "").lower()
+    if ct.startswith("text") or ct in ("application/json", "text/csv"):
+        return "dot-text"
+    if ct.startswith("image"):
+        return "dot-image"
+    if ct == "application/pdf":
+        return "dot-pdf"
+    return "dot-other"
+
+
+def initials(email: str) -> str:
+    name = email.split("@")[0]
+    parts = [p for p in name.replace(".", " ").replace("_", " ").split(" ") if p]
+    if len(parts) >= 2:
+        return (parts[0][0] + parts[1][0]).upper()
+    return name[:2].upper() if len(name) >= 2 else name[:1].upper()
 
 # ----------------------------------------------------------------------------
 # Session state / auth
@@ -126,7 +183,12 @@ def render_auth_sidebar():
         st.markdown('<div class="registry-sub">Supabase Storage + Postgres, RLS-scoped</div>', unsafe_allow_html=True)
 
         if st.session_state.user:
-            st.markdown(f'<div class="mono-muted">Signed in as</div><div class="mono">{st.session_state.user.email}</div>', unsafe_allow_html=True)
+            email = st.session_state.user.email
+            st.markdown(
+                f'<div class="avatar">{initials(email)}</div>'
+                f'<div class="mono-muted">Signed in as</div><div class="mono">{email}</div>',
+                unsafe_allow_html=True,
+            )
             st.write("")
             if st.button("Sign out", type="secondary", use_container_width=True):
                 supabase.auth.sign_out()
@@ -176,8 +238,12 @@ user_id = st.session_state.user.id
 # ----------------------------------------------------------------------------
 # Header
 # ----------------------------------------------------------------------------
-st.markdown('<div class="registry-title">File Registry</div>', unsafe_allow_html=True)
-st.markdown('<div class="registry-sub">Every row below is filtered by Postgres RLS \u2014 only your data is ever returned.</div>', unsafe_allow_html=True)
+st.markdown(
+    '<div class="ribbon"><span class="r1"></span><span class="r2"></span><span class="r3"></span></div>'
+    '<div class="registry-title">File Registry</div>'
+    '<div class="registry-sub">Every row below is filtered by Postgres RLS \u2014 only your data is ever returned.</div>',
+    unsafe_allow_html=True,
+)
 
 tab_files, tab_notes = st.tabs(["Files", "Notes"])
 
@@ -208,7 +274,8 @@ with tab_files:
 
     for row in files:
         with st.container():
-            st.markdown('<div class="ledger-row">', unsafe_allow_html=True)
+            row_state = "ok" if row["is_validated"] else "pending"
+            st.markdown(f'<div class="ledger-row {row_state}">', unsafe_allow_html=True)
             c1, c2, c3 = st.columns([3, 2, 2])
 
             with c1:
@@ -218,9 +285,12 @@ with tab_files:
             with c2:
                 badge_cls = "badge-ok" if row["is_validated"] else "badge-pending"
                 badge_txt = "validated" if row["is_validated"] else "pending validation"
+                dot_cls = content_type_dot(row["content_type"])
                 st.markdown(f'<span class="badge {badge_cls}">{badge_txt}</span>', unsafe_allow_html=True)
                 st.markdown(
-                    f'<div class="mono-muted" style="margin-top:6px">{row["size_bytes"] or 0} bytes &middot; {row["content_type"] or "unknown"}</div>',
+                    f'<div class="type-chip" style="margin-top:6px">'
+                    f'<span class="type-dot {dot_cls}"></span>'
+                    f'{row["size_bytes"] or 0} bytes &middot; {row["content_type"] or "unknown"}</div>',
                     unsafe_allow_html=True,
                 )
 
@@ -277,9 +347,10 @@ with tab_notes:
     if not notes:
         st.markdown('<div class="empty-state">No notes yet \u2014 create one above.</div>', unsafe_allow_html=True)
 
-    for note in notes:
+    for idx, note in enumerate(notes):
         with st.container():
-            st.markdown('<div class="ledger-row">', unsafe_allow_html=True)
+            stripe = "note-a" if idx % 2 == 0 else "note-b"
+            st.markdown(f'<div class="ledger-row {stripe}">', unsafe_allow_html=True)
             c1, c2 = st.columns([4, 1])
             with c1:
                 st.markdown(f"**{note['title']}**")
